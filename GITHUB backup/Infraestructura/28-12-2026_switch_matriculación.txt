@@ -1,0 +1,1889 @@
+SW_SUB_PORTOVIEJO_2#terminal length 0
+SW_SUB_PORTOVIEJO_2#show running-config
+Building configuration...
+
+Current configuration : 12138 bytes
+!
+version 12.2
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+service password-encryption
+!
+hostname SW_SUB_PORTOVIEJO_2
+!
+enable secret 5 $1$STb8$4QAz5H.GBMtpZLzw2..oe/
+enable password 7 013202090A052B1B715C
+!
+username admin privilege 15 secret 5 $1$zkz.$cob7SuT2ve/hvz62vDMd5/
+aaa new-model
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+aaa accounting commands 0 default start-stop group tacacs+
+aaa accounting commands 1 default start-stop group tacacs+
+aaa accounting commands 2 default start-stop group tacacs+
+aaa accounting commands 3 default start-stop group tacacs+
+aaa accounting commands 4 default start-stop group tacacs+
+aaa accounting commands 5 default start-stop group tacacs+
+aaa accounting commands 6 default start-stop group tacacs+
+aaa accounting commands 7 default start-stop group tacacs+
+aaa accounting commands 8 default start-stop group tacacs+
+aaa accounting commands 9 default start-stop group tacacs+
+aaa accounting commands 10 default start-stop group tacacs+
+aaa accounting commands 11 default start-stop group tacacs+
+aaa accounting commands 12 default start-stop group tacacs+
+aaa accounting commands 13 default start-stop group tacacs+
+aaa accounting commands 14 default start-stop group tacacs+
+aaa accounting commands 15 default start-stop group tacacs+
+!
+aaa session-id common
+system mtu routing 1500
+ip subnet-zero
+!
+!
+mls qos map cos-dscp 0 8 16 26 32 46 48 56
+mls qos srr-queue input bandwidth 90 10
+mls qos srr-queue input threshold 1 8 16
+mls qos srr-queue input threshold 2 34 66
+mls qos srr-queue input buffers 67 33
+mls qos srr-queue input cos-map queue 1 threshold 2  1
+mls qos srr-queue input cos-map queue 1 threshold 3  0
+mls qos srr-queue input cos-map queue 2 threshold 1  2
+mls qos srr-queue input cos-map queue 2 threshold 2  4 6 7
+mls qos srr-queue input cos-map queue 2 threshold 3  3 5
+mls qos srr-queue input dscp-map queue 1 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue input dscp-map queue 1 threshold 3  0 1 2 3 4 5 6 7
+mls qos srr-queue input dscp-map queue 1 threshold 3  32
+mls qos srr-queue input dscp-map queue 2 threshold 1  16 17 18 19 20 21 22 23
+mls qos srr-queue input dscp-map queue 2 threshold 2  33 34 35 36 37 38 39 48
+mls qos srr-queue input dscp-map queue 2 threshold 2  49 50 51 52 53 54 55 56
+mls qos srr-queue input dscp-map queue 2 threshold 2  57 58 59 60 61 62 63
+mls qos srr-queue input dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue input dscp-map queue 2 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output cos-map queue 1 threshold 3  5
+mls qos srr-queue output cos-map queue 2 threshold 3  3 6 7
+mls qos srr-queue output cos-map queue 3 threshold 3  2 4
+mls qos srr-queue output cos-map queue 4 threshold 2  1
+mls qos srr-queue output cos-map queue 4 threshold 3  0
+mls qos srr-queue output dscp-map queue 1 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue output dscp-map queue 2 threshold 3  48 49 50 51 52 53 54 55
+mls qos srr-queue output dscp-map queue 2 threshold 3  56 57 58 59 60 61 62 63
+mls qos srr-queue output dscp-map queue 3 threshold 3  16 17 18 19 20 21 22 23
+mls qos srr-queue output dscp-map queue 3 threshold 3  32 33 34 35 36 37 38 39
+mls qos srr-queue output dscp-map queue 4 threshold 1  8
+mls qos srr-queue output dscp-map queue 4 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue output dscp-map queue 4 threshold 3  0 1 2 3 4 5 6 7
+mls qos queue-set output 1 threshold 1 138 138 92 138
+mls qos queue-set output 1 threshold 2 138 138 92 400
+mls qos queue-set output 1 threshold 3 36 77 100 318
+mls qos queue-set output 1 threshold 4 20 50 67 400
+mls qos queue-set output 2 threshold 1 149 149 100 149
+mls qos queue-set output 2 threshold 2 118 118 100 235
+mls qos queue-set output 2 threshold 3 41 68 100 272
+mls qos queue-set output 2 threshold 4 42 72 100 242
+mls qos queue-set output 1 buffers 10 10 26 54
+mls qos queue-set output 2 buffers 16 6 17 61
+mls qos
+!
+!
+no file verify auto
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+interface GigabitEthernet0/1
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/2
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/3
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/4
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/5
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/6
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/7
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/8
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/9
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/10
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/11
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/12
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/13
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/14
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/15
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/16
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/17
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/18
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/19
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/20
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/21
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/22
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/23
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/24
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1-3
+ switchport mode trunk
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust cos
+ auto qos voip trust
+!
+interface GigabitEthernet0/25
+!
+interface GigabitEthernet0/26
+!
+interface GigabitEthernet0/27
+!
+interface GigabitEthernet0/28
+!
+interface Vlan1
+ ip address 172.20.19.14 255.255.255.192
+!
+ip default-gateway 172.20.19.1
+ip classless
+ip http server
+!
+snmp-server community !$nmp_m70p_2011# RO
+tacacs-server host 172.21.2.5
+tacacs-server directed-request
+tacacs-server key 7 013E322B6B34272E00731C594854
+radius-server source-ports 1645-1646
+!
+control-plane
+!
+!
+line con 0
+ password 7 096D4A04480B3A065B1C
+line vty 0 4
+ password 7 0800484358172803421B
+ length 0
+ transport input telnet
+line vty 5 15
+!
+end
+
+SW_SUB_PORTOVIEJO_2#show startup-config
+Using 12138 out of 524288 bytes
+!
+version 12.2
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+service password-encryption
+!
+hostname SW_SUB_PORTOVIEJO_2
+!
+enable secret 5 $1$STb8$4QAz5H.GBMtpZLzw2..oe/
+enable password 7 013202090A052B1B715C
+!
+username admin privilege 15 secret 5 $1$zkz.$cob7SuT2ve/hvz62vDMd5/
+aaa new-model
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+aaa accounting commands 0 default start-stop group tacacs+
+aaa accounting commands 1 default start-stop group tacacs+
+aaa accounting commands 2 default start-stop group tacacs+
+aaa accounting commands 3 default start-stop group tacacs+
+aaa accounting commands 4 default start-stop group tacacs+
+aaa accounting commands 5 default start-stop group tacacs+
+aaa accounting commands 6 default start-stop group tacacs+
+aaa accounting commands 7 default start-stop group tacacs+
+aaa accounting commands 8 default start-stop group tacacs+
+aaa accounting commands 9 default start-stop group tacacs+
+aaa accounting commands 10 default start-stop group tacacs+
+aaa accounting commands 11 default start-stop group tacacs+
+aaa accounting commands 12 default start-stop group tacacs+
+aaa accounting commands 13 default start-stop group tacacs+
+aaa accounting commands 14 default start-stop group tacacs+
+aaa accounting commands 15 default start-stop group tacacs+
+!
+aaa session-id common
+system mtu routing 1500
+ip subnet-zero
+!
+!
+mls qos map cos-dscp 0 8 16 26 32 46 48 56
+mls qos srr-queue input bandwidth 90 10
+mls qos srr-queue input threshold 1 8 16
+mls qos srr-queue input threshold 2 34 66
+mls qos srr-queue input buffers 67 33
+mls qos srr-queue input cos-map queue 1 threshold 2  1
+mls qos srr-queue input cos-map queue 1 threshold 3  0
+mls qos srr-queue input cos-map queue 2 threshold 1  2
+mls qos srr-queue input cos-map queue 2 threshold 2  4 6 7
+mls qos srr-queue input cos-map queue 2 threshold 3  3 5
+mls qos srr-queue input dscp-map queue 1 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue input dscp-map queue 1 threshold 3  0 1 2 3 4 5 6 7
+mls qos srr-queue input dscp-map queue 1 threshold 3  32
+mls qos srr-queue input dscp-map queue 2 threshold 1  16 17 18 19 20 21 22 23
+mls qos srr-queue input dscp-map queue 2 threshold 2  33 34 35 36 37 38 39 48
+mls qos srr-queue input dscp-map queue 2 threshold 2  49 50 51 52 53 54 55 56
+mls qos srr-queue input dscp-map queue 2 threshold 2  57 58 59 60 61 62 63
+mls qos srr-queue input dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue input dscp-map queue 2 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output cos-map queue 1 threshold 3  5
+mls qos srr-queue output cos-map queue 2 threshold 3  3 6 7
+mls qos srr-queue output cos-map queue 3 threshold 3  2 4
+mls qos srr-queue output cos-map queue 4 threshold 2  1
+mls qos srr-queue output cos-map queue 4 threshold 3  0
+mls qos srr-queue output dscp-map queue 1 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue output dscp-map queue 2 threshold 3  48 49 50 51 52 53 54 55
+mls qos srr-queue output dscp-map queue 2 threshold 3  56 57 58 59 60 61 62 63
+mls qos srr-queue output dscp-map queue 3 threshold 3  16 17 18 19 20 21 22 23
+mls qos srr-queue output dscp-map queue 3 threshold 3  32 33 34 35 36 37 38 39
+mls qos srr-queue output dscp-map queue 4 threshold 1  8
+mls qos srr-queue output dscp-map queue 4 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue output dscp-map queue 4 threshold 3  0 1 2 3 4 5 6 7
+mls qos queue-set output 1 threshold 1 138 138 92 138
+mls qos queue-set output 1 threshold 2 138 138 92 400
+mls qos queue-set output 1 threshold 3 36 77 100 318
+mls qos queue-set output 1 threshold 4 20 50 67 400
+mls qos queue-set output 2 threshold 1 149 149 100 149
+mls qos queue-set output 2 threshold 2 118 118 100 235
+mls qos queue-set output 2 threshold 3 41 68 100 272
+mls qos queue-set output 2 threshold 4 42 72 100 242
+mls qos queue-set output 1 buffers 10 10 26 54
+mls qos queue-set output 2 buffers 16 6 17 61
+mls qos
+!
+!
+no file verify auto
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+interface GigabitEthernet0/1
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/2
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/3
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/4
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/5
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/6
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/7
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/8
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/9
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/10
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/11
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/12
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/13
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/14
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/15
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/16
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/17
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/18
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/19
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/20
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/21
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/22
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/23
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/24
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1-3
+ switchport mode trunk
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust cos
+ auto qos voip trust
+!
+interface GigabitEthernet0/25
+!
+interface GigabitEthernet0/26
+!
+interface GigabitEthernet0/27
+!
+interface GigabitEthernet0/28
+!
+interface Vlan1
+ ip address 172.20.19.14 255.255.255.192
+!
+ip default-gateway 172.20.19.1
+ip classless
+ip http server
+!
+snmp-server community !$nmp_m70p_2011# RO
+tacacs-server host 172.21.2.5
+tacacs-server directed-request
+tacacs-server key 7 013E322B6B34272E00731C594854
+radius-server source-ports 1645-1646
+!
+control-plane
+!
+!
+line con 0
+ password 7 096D4A04480B3A065B1C
+line vty 0 4
+ password 7 0800484358172803421B
+ length 0
+ transport input telnet
+line vty 5 15
+!
+end
+
+SW_SUB_PORTOVIEJO_2#show version
+Cisco IOS Software, C3560 Software (C3560-IPBASE-M), Version 12.2(35)SE5, RELEASE SOFTWARE (fc1)
+Copyright (c) 1986-2007 by Cisco Systems, Inc.
+Compiled Thu 19-Jul-07 18:15 by nachen
+Image text-base: 0x00003000, data-base: 0x01100000
+
+ROM: Bootstrap program is C3560 boot loader
+BOOTLDR: C3560 Boot Loader (C3560-HBOOT-M) Version 12.2(25r)SEE4, RELEASE SOFTWARE (fc1)
+
+SW_SUB_PORTOVIEJO_2 uptime is 2 weeks, 6 hours, 8 minutes
+System returned to ROM by power-on
+System image file is "flash:c3560-ipbase-mz.122-35.SE5/c3560-ipbase-mz.122-35.SE5.bin"
+
+cisco WS-C3560G-24PS (PowerPC405) processor (revision K0) with 122880K/8184K bytes of memory.
+Processor board ID FOC1442Z3JF
+Last reset from power-on
+1 Virtual Ethernet interface
+28 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : B4:14:89:E7:46:00
+Motherboard assembly number     : 73-10213-07
+Power supply part number        : 341-0108-04
+Motherboard serial number       : FOC144273XQ
+Power supply serial number      : AZS1437069Y
+Model revision number           : K0
+Motherboard revision number     : A0
+Model number                    : WS-C3560G-24PS-S
+System serial number            : FOC1442Z3JF
+Top Assembly Part Number        : 800-26847-04
+Top Assembly Revision Number    : A0
+Version ID                      : V08
+CLEI Code Number                : COMBZ00BRA
+Hardware Board Revision Number  : 0x09
+
+
+Switch   Ports  Model              SW Version              SW Image
+------   -----  -----              ----------              ----------
+*    1   28     WS-C3560G-24PS     12.2(35)SE5             C3560-IPBASE-M
+
+
+Configuration register is 0xF
+
+SW_SUB_PORTOVIEJO_2#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/25, Gi0/26, Gi0/27, Gi0/28
+2    VLAN0002                         active    Gi0/1, Gi0/2, Gi0/3, Gi0/4
+                                                Gi0/5, Gi0/6, Gi0/7, Gi0/8
+                                                Gi0/9, Gi0/10, Gi0/11, Gi0/12
+                                                Gi0/13, Gi0/14, Gi0/15, Gi0/16
+                                                Gi0/17, Gi0/18, Gi0/19, Gi0/20
+                                                Gi0/21, Gi0/22, Gi0/23
+3    VLAN0003                         active    Gi0/1, Gi0/2, Gi0/3, Gi0/4
+                                                Gi0/5, Gi0/6, Gi0/7, Gi0/8
+                                                Gi0/9, Gi0/10, Gi0/11, Gi0/12
+                                                Gi0/13, Gi0/14, Gi0/15, Gi0/16
+                                                Gi0/17, Gi0/18, Gi0/19, Gi0/20
+                                                Gi0/21, Gi0/22, Gi0/23
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+SW_SUB_PORTOVIEJO_2#show interfaces statusterminal length 0
+                                          ^
+% Invalid input detected at '^' marker.
+
+SW_SUB_PORTOVIEJO_2#show running-config
+Building configuration...
+
+Current configuration : 12138 bytes
+!
+version 12.2
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+service password-encryption
+!
+hostname SW_SUB_PORTOVIEJO_2
+!
+enable secret 5 $1$STb8$4QAz5H.GBMtpZLzw2..oe/
+enable password 7 013202090A052B1B715C
+!
+username admin privilege 15 secret 5 $1$zkz.$cob7SuT2ve/hvz62vDMd5/
+aaa new-model
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+aaa accounting commands 0 default start-stop group tacacs+
+aaa accounting commands 1 default start-stop group tacacs+
+aaa accounting commands 2 default start-stop group tacacs+
+aaa accounting commands 3 default start-stop group tacacs+
+aaa accounting commands 4 default start-stop group tacacs+
+aaa accounting commands 5 default start-stop group tacacs+
+aaa accounting commands 6 default start-stop group tacacs+
+aaa accounting commands 7 default start-stop group tacacs+
+aaa accounting commands 8 default start-stop group tacacs+
+aaa accounting commands 9 default start-stop group tacacs+
+aaa accounting commands 10 default start-stop group tacacs+
+aaa accounting commands 11 default start-stop group tacacs+
+aaa accounting commands 12 default start-stop group tacacs+
+aaa accounting commands 13 default start-stop group tacacs+
+aaa accounting commands 14 default start-stop group tacacs+
+aaa accounting commands 15 default start-stop group tacacs+
+!
+aaa session-id common
+system mtu routing 1500
+ip subnet-zero
+!
+!
+mls qos map cos-dscp 0 8 16 26 32 46 48 56
+mls qos srr-queue input bandwidth 90 10
+mls qos srr-queue input threshold 1 8 16
+mls qos srr-queue input threshold 2 34 66
+mls qos srr-queue input buffers 67 33
+mls qos srr-queue input cos-map queue 1 threshold 2  1
+mls qos srr-queue input cos-map queue 1 threshold 3  0
+mls qos srr-queue input cos-map queue 2 threshold 1  2
+mls qos srr-queue input cos-map queue 2 threshold 2  4 6 7
+mls qos srr-queue input cos-map queue 2 threshold 3  3 5
+mls qos srr-queue input dscp-map queue 1 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue input dscp-map queue 1 threshold 3  0 1 2 3 4 5 6 7
+mls qos srr-queue input dscp-map queue 1 threshold 3  32
+mls qos srr-queue input dscp-map queue 2 threshold 1  16 17 18 19 20 21 22 23
+mls qos srr-queue input dscp-map queue 2 threshold 2  33 34 35 36 37 38 39 48
+mls qos srr-queue input dscp-map queue 2 threshold 2  49 50 51 52 53 54 55 56
+mls qos srr-queue input dscp-map queue 2 threshold 2  57 58 59 60 61 62 63
+mls qos srr-queue input dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue input dscp-map queue 2 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output cos-map queue 1 threshold 3  5
+mls qos srr-queue output cos-map queue 2 threshold 3  3 6 7
+mls qos srr-queue output cos-map queue 3 threshold 3  2 4
+mls qos srr-queue output cos-map queue 4 threshold 2  1
+mls qos srr-queue output cos-map queue 4 threshold 3  0
+mls qos srr-queue output dscp-map queue 1 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue output dscp-map queue 2 threshold 3  48 49 50 51 52 53 54 55
+mls qos srr-queue output dscp-map queue 2 threshold 3  56 57 58 59 60 61 62 63
+mls qos srr-queue output dscp-map queue 3 threshold 3  16 17 18 19 20 21 22 23
+mls qos srr-queue output dscp-map queue 3 threshold 3  32 33 34 35 36 37 38 39
+mls qos srr-queue output dscp-map queue 4 threshold 1  8
+mls qos srr-queue output dscp-map queue 4 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue output dscp-map queue 4 threshold 3  0 1 2 3 4 5 6 7
+mls qos queue-set output 1 threshold 1 138 138 92 138
+mls qos queue-set output 1 threshold 2 138 138 92 400
+mls qos queue-set output 1 threshold 3 36 77 100 318
+mls qos queue-set output 1 threshold 4 20 50 67 400
+mls qos queue-set output 2 threshold 1 149 149 100 149
+mls qos queue-set output 2 threshold 2 118 118 100 235
+mls qos queue-set output 2 threshold 3 41 68 100 272
+mls qos queue-set output 2 threshold 4 42 72 100 242
+mls qos queue-set output 1 buffers 10 10 26 54
+mls qos queue-set output 2 buffers 16 6 17 61
+mls qos
+!
+!
+no file verify auto
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+interface GigabitEthernet0/1
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/2
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/3
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/4
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/5
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/6
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/7
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/8
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/9
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/10
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/11
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/12
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/13
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/14
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/15
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/16
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/17
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/18
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/19
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/20
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/21
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/22
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/23
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/24
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1-3
+ switchport mode trunk
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust cos
+ auto qos voip trust
+!
+interface GigabitEthernet0/25
+!
+interface GigabitEthernet0/26
+!
+interface GigabitEthernet0/27
+!
+interface GigabitEthernet0/28
+!
+interface Vlan1
+ ip address 172.20.19.14 255.255.255.192
+!
+ip default-gateway 172.20.19.1
+ip classless
+ip http server
+!
+snmp-server community !$nmp_m70p_2011# RO
+tacacs-server host 172.21.2.5
+tacacs-server directed-request
+tacacs-server key 7 013E322B6B34272E00731C594854
+radius-server source-ports 1645-1646
+!
+control-plane
+!
+!
+line con 0
+ password 7 096D4A04480B3A065B1C
+line vty 0 4
+ password 7 0800484358172803421B
+ length 0
+ transport input telnet
+line vty 5 15
+!
+end
+
+SW_SUB_PORTOVIEJO_2#show startup-config
+Using 12138 out of 524288 bytes
+!
+version 12.2
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+service password-encryption
+!
+hostname SW_SUB_PORTOVIEJO_2
+!
+enable secret 5 $1$STb8$4QAz5H.GBMtpZLzw2..oe/
+enable password 7 013202090A052B1B715C
+!
+username admin privilege 15 secret 5 $1$zkz.$cob7SuT2ve/hvz62vDMd5/
+aaa new-model
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+aaa accounting commands 0 default start-stop group tacacs+
+aaa accounting commands 1 default start-stop group tacacs+
+aaa accounting commands 2 default start-stop group tacacs+
+aaa accounting commands 3 default start-stop group tacacs+
+aaa accounting commands 4 default start-stop group tacacs+
+aaa accounting commands 5 default start-stop group tacacs+
+aaa accounting commands 6 default start-stop group tacacs+
+aaa accounting commands 7 default start-stop group tacacs+
+aaa accounting commands 8 default start-stop group tacacs+
+aaa accounting commands 9 default start-stop group tacacs+
+aaa accounting commands 10 default start-stop group tacacs+
+aaa accounting commands 11 default start-stop group tacacs+
+aaa accounting commands 12 default start-stop group tacacs+
+aaa accounting commands 13 default start-stop group tacacs+
+aaa accounting commands 14 default start-stop group tacacs+
+aaa accounting commands 15 default start-stop group tacacs+
+!
+aaa session-id common
+system mtu routing 1500
+ip subnet-zero
+!
+!
+mls qos map cos-dscp 0 8 16 26 32 46 48 56
+mls qos srr-queue input bandwidth 90 10
+mls qos srr-queue input threshold 1 8 16
+mls qos srr-queue input threshold 2 34 66
+mls qos srr-queue input buffers 67 33
+mls qos srr-queue input cos-map queue 1 threshold 2  1
+mls qos srr-queue input cos-map queue 1 threshold 3  0
+mls qos srr-queue input cos-map queue 2 threshold 1  2
+mls qos srr-queue input cos-map queue 2 threshold 2  4 6 7
+mls qos srr-queue input cos-map queue 2 threshold 3  3 5
+mls qos srr-queue input dscp-map queue 1 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue input dscp-map queue 1 threshold 3  0 1 2 3 4 5 6 7
+mls qos srr-queue input dscp-map queue 1 threshold 3  32
+mls qos srr-queue input dscp-map queue 2 threshold 1  16 17 18 19 20 21 22 23
+mls qos srr-queue input dscp-map queue 2 threshold 2  33 34 35 36 37 38 39 48
+mls qos srr-queue input dscp-map queue 2 threshold 2  49 50 51 52 53 54 55 56
+mls qos srr-queue input dscp-map queue 2 threshold 2  57 58 59 60 61 62 63
+mls qos srr-queue input dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue input dscp-map queue 2 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output cos-map queue 1 threshold 3  5
+mls qos srr-queue output cos-map queue 2 threshold 3  3 6 7
+mls qos srr-queue output cos-map queue 3 threshold 3  2 4
+mls qos srr-queue output cos-map queue 4 threshold 2  1
+mls qos srr-queue output cos-map queue 4 threshold 3  0
+mls qos srr-queue output dscp-map queue 1 threshold 3  40 41 42 43 44 45 46 47
+mls qos srr-queue output dscp-map queue 2 threshold 3  24 25 26 27 28 29 30 31
+mls qos srr-queue output dscp-map queue 2 threshold 3  48 49 50 51 52 53 54 55
+mls qos srr-queue output dscp-map queue 2 threshold 3  56 57 58 59 60 61 62 63
+mls qos srr-queue output dscp-map queue 3 threshold 3  16 17 18 19 20 21 22 23
+mls qos srr-queue output dscp-map queue 3 threshold 3  32 33 34 35 36 37 38 39
+mls qos srr-queue output dscp-map queue 4 threshold 1  8
+mls qos srr-queue output dscp-map queue 4 threshold 2  9 10 11 12 13 14 15
+mls qos srr-queue output dscp-map queue 4 threshold 3  0 1 2 3 4 5 6 7
+mls qos queue-set output 1 threshold 1 138 138 92 138
+mls qos queue-set output 1 threshold 2 138 138 92 400
+mls qos queue-set output 1 threshold 3 36 77 100 318
+mls qos queue-set output 1 threshold 4 20 50 67 400
+mls qos queue-set output 2 threshold 1 149 149 100 149
+mls qos queue-set output 2 threshold 2 118 118 100 235
+mls qos queue-set output 2 threshold 3 41 68 100 272
+mls qos queue-set output 2 threshold 4 42 72 100 242
+mls qos queue-set output 1 buffers 10 10 26 54
+mls qos queue-set output 2 buffers 16 6 17 61
+mls qos
+!
+!
+no file verify auto
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+interface GigabitEthernet0/1
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/2
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/3
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/4
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/5
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/6
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/7
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/8
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/9
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/10
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/11
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/12
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/13
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/14
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/15
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/16
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/17
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/18
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/19
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/20
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/21
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/22
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/23
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ auto qos voip cisco-phone
+ spanning-tree portfast
+!
+interface GigabitEthernet0/24
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 1-3
+ switchport mode trunk
+ srr-queue bandwidth share 10 10 60 20
+ srr-queue bandwidth shape  10  0  0  0
+ queue-set 2
+ mls qos trust cos
+ auto qos voip trust
+!
+interface GigabitEthernet0/25
+!
+interface GigabitEthernet0/26
+!
+interface GigabitEthernet0/27
+!
+interface GigabitEthernet0/28
+!
+interface Vlan1
+ ip address 172.20.19.14 255.255.255.192
+!
+ip default-gateway 172.20.19.1
+ip classless
+ip http server
+!
+snmp-server community !$nmp_m70p_2011# RO
+tacacs-server host 172.21.2.5
+tacacs-server directed-request
+tacacs-server key 7 013E322B6B34272E00731C594854
+radius-server source-ports 1645-1646
+!
+control-plane
+!
+!
+line con 0
+ password 7 096D4A04480B3A065B1C
+line vty 0 4
+ password 7 0800484358172803421B
+ length 0
+ transport input telnet
+line vty 5 15
+!
+end
+
+SW_SUB_PORTOVIEJO_2#show version
+Cisco IOS Software, C3560 Software (C3560-IPBASE-M), Version 12.2(35)SE5, RELEASE SOFTWARE (fc1)
+Copyright (c) 1986-2007 by Cisco Systems, Inc.
+Compiled Thu 19-Jul-07 18:15 by nachen
+Image text-base: 0x00003000, data-base: 0x01100000
+
+ROM: Bootstrap program is C3560 boot loader
+BOOTLDR: C3560 Boot Loader (C3560-HBOOT-M) Version 12.2(25r)SEE4, RELEASE SOFTWARE (fc1)
+
+SW_SUB_PORTOVIEJO_2 uptime is 2 weeks, 6 hours, 9 minutes
+System returned to ROM by power-on
+System image file is "flash:c3560-ipbase-mz.122-35.SE5/c3560-ipbase-mz.122-35.SE5.bin"
+
+cisco WS-C3560G-24PS (PowerPC405) processor (revision K0) with 122880K/8184K bytes of memory.
+Processor board ID FOC1442Z3JF
+Last reset from power-on
+1 Virtual Ethernet interface
+28 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : B4:14:89:E7:46:00
+Motherboard assembly number     : 73-10213-07
+Power supply part number        : 341-0108-04
+Motherboard serial number       : FOC144273XQ
+Power supply serial number      : AZS1437069Y
+Model revision number           : K0
+Motherboard revision number     : A0
+Model number                    : WS-C3560G-24PS-S
+System serial number            : FOC1442Z3JF
+Top Assembly Part Number        : 800-26847-04
+Top Assembly Revision Number    : A0
+Version ID                      : V08
+CLEI Code Number                : COMBZ00BRA
+Hardware Board Revision Number  : 0x09
+
+
+Switch   Ports  Model              SW Version              SW Image
+------   -----  -----              ----------              ----------
+*    1   28     WS-C3560G-24PS     12.2(35)SE5             C3560-IPBASE-M
+
+
+Configuration register is 0xF
+
+SW_SUB_PORTOVIEJO_2#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/25, Gi0/26, Gi0/27, Gi0/28
+2    VLAN0002                         active    Gi0/1, Gi0/2, Gi0/3, Gi0/4
+                                                Gi0/5, Gi0/6, Gi0/7, Gi0/8
+                                                Gi0/9, Gi0/10, Gi0/11, Gi0/12
+                                                Gi0/13, Gi0/14, Gi0/15, Gi0/16
+                                                Gi0/17, Gi0/18, Gi0/19, Gi0/20
+                                                Gi0/21, Gi0/22, Gi0/23
+3    VLAN0003                         active    Gi0/1, Gi0/2, Gi0/3, Gi0/4
+                                                Gi0/5, Gi0/6, Gi0/7, Gi0/8
+                                                Gi0/9, Gi0/10, Gi0/11, Gi0/12
+                                                Gi0/13, Gi0/14, Gi0/15, Gi0/16
+                                                Gi0/17, Gi0/18, Gi0/19, Gi0/20
+                                                Gi0/21, Gi0/22, Gi0/23
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+
+SW_SUB_PORTOVIEJO_2#show version
+Cisco IOS Software, C3560 Software (C3560-IPBASE-M), Version 12.2(35)SE5, RELEASE SOFTWARE (fc1)
+Copyright (c) 1986-2007 by Cisco Systems, Inc.
+Compiled Thu 19-Jul-07 18:15 by nachen
+Image text-base: 0x00003000, data-base: 0x01100000
+
+ROM: Bootstrap program is C3560 boot loader
+BOOTLDR: C3560 Boot Loader (C3560-HBOOT-M) Version 12.2(25r)SEE4, RELEASE SOFTWARE (fc1)
+
+SW_SUB_PORTOVIEJO_2 uptime is 2 weeks, 6 hours, 9 minutes
+System returned to ROM by power-on
+System image file is "flash:c3560-ipbase-mz.122-35.SE5/c3560-ipbase-mz.122-35.SE5.bin"
+
+cisco WS-C3560G-24PS (PowerPC405) processor (revision K0) with 122880K/8184K bytes of memory.
+Processor board ID FOC1442Z3JF
+Last reset from power-on
+1 Virtual Ethernet interface
+28 Gigabit Ethernet interfaces
+The password-recovery mechanism is enabled.
+
+512K bytes of flash-simulated non-volatile configuration memory.
+Base ethernet MAC Address       : B4:14:89:E7:46:00
+Motherboard assembly number     : 73-10213-07
+Power supply part number        : 341-0108-04
+Motherboard serial number       : FOC144273XQ
+Power supply serial number      : AZS1437069Y
+Model revision number           : K0
+Motherboard revision number     : A0
+Model number                    : WS-C3560G-24PS-S
+System serial number            : FOC1442Z3JF
+Top Assembly Part Number        : 800-26847-04
+Top Assembly Revision Number    : A0
+Version ID                      : V08
+CLEI Code Number                : COMBZ00BRA
+Hardware Board Revision Number  : 0x09
+
+
+Switch   Ports  Model              SW Version              SW Image
+------   -----  -----              ----------              ----------
+*    1   28     WS-C3560G-24PS     12.2(35)SE5             C3560-IPBASE-M
+
+
+Configuration register is 0xF
+
+SW_SUB_PORTOVIEJO_2#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/25, Gi0/26, Gi0/27, Gi0/28
+2    VLAN0002                         active    Gi0/1, Gi0/2, Gi0/3, Gi0/4
+                                                Gi0/5, Gi0/6, Gi0/7, Gi0/8
+                                                Gi0/9, Gi0/10, Gi0/11, Gi0/12
+                                                Gi0/13, Gi0/14, Gi0/15, Gi0/16
+                                                Gi0/17, Gi0/18, Gi0/19, Gi0/20
+                                                Gi0/21, Gi0/22, Gi0/23
+3    VLAN0003                         active    Gi0/1, Gi0/2, Gi0/3, Gi0/4
+                                                Gi0/5, Gi0/6, Gi0/7, Gi0/8
+                                                Gi0/9, Gi0/10, Gi0/11, Gi0/12
+                                                Gi0/13, Gi0/14, Gi0/15, Gi0/16
+                                                Gi0/17, Gi0/18, Gi0/19, Gi0/20
+                                                Gi0/21, Gi0/22, Gi0/23
+1002 fddi-default                     act/unsup
+1003 token-ring-default               act/unsup
+1004 fddinet-default                  act/unsup
+1005 trnet-default                    act/unsup
+SW_SUB_PORTOVIEJO_2#show interfaces status
+SW_SUB_PORTOVIEJO_2#show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/1                        notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/2                        notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/3                        notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/4                        connected    3          a-full  a-100 10/100/1000BaseTX
+Gi0/5                        notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/6                        connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/7                        notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/8                        connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/9                        connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/10                       connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/11                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/12                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/13                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/14                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/15                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/16                       connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/17                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/18                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/19                       connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/20                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/21                       connected    3          a-full  a-100 10/100/1000BaseTX
+Gi0/22                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/23                       notconnect   3            auto   auto 10/100/1000BaseTX
+Gi0/24                       connected    trunk      a-full  a-100 10/100/1000BaseTX
+Gi0/25                       notconnect   1            auto   auto Not Present
+Gi0/26                       notconnect   1            auto   auto Not Present
+Gi0/27                       notconnect   1            auto   auto Not Present
+Gi0/28                     

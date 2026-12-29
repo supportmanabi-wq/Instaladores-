@@ -1,0 +1,284 @@
+% Invalid input detected at '^' marker.
+
+SW_MANABI_DIRECCION_PROVINCIAL>terminal length 24
+SW_MANABI_DIRECCION_PROVINCIAL>copy running-config tftp:
+                                 ^
+% Invalid input detected at '^' marker.
+
+SW_MANABI_DIRECCION_PROVINCIAL>copy flash:vlan.dat tftp:
+                                 ^
+% Invalid input detected at '^' marker.
+
+SW_MANABI_DIRECCION_PROVINCIAL>enable
+Password:
+SW_MANABI_DIRECCION_PROVINCIAL#terminal length 0
+SW_MANABI_DIRECCION_PROVINCIAL#show running-config
+Building configuration...
+
+Current configuration : 6121 bytes
+!
+! No configuration change since last restart
+!
+version 15.0
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname SW_MANABI_DIRECCION_PROVINCIAL
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 4 xEZFimnGbIAiSs.YuRdv3GNphxP6bDJMdsHnusq6gQY
+!
+username admin password 7 0800484358172803421B
+aaa new-model
+!
+!
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default
+ action-type start-stop
+ group tacacs+
+!
+!
+!
+!
+!
+!
+!
+aaa session-id common
+switch 1 provision ws-c2960s-24ps-l
+!
+!
+ip domain-name mtop.gob.ec
+ip name-server 172.20.1.150
+ip name-server 172.20.1.50
+ip device tracking
+!
+!
+crypto pki trustpoint TP-self-signed-4089766784
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-4089766784
+ revocation-check none
+ rsakeypair TP-self-signed-4089766784
+!
+!
+crypto pki certificate chain TP-self-signed-4089766784
+ certificate self-signed 01
+  3082023F 308201A8 A0030201 02020101 300D0609 2A864886 F70D0101 04050030
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274
+  69666963 6174652D 34303839 37363637 3834301E 170D3933 30333031 30303032
+  33355A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D34 30383937
+  36363738 3430819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281
+  8100D8A9 724A9C94 88A748A6 4DA0FEB3 5E9EC1EF 9A3C29AB 89D5AB89 82BB5DA1
+  EA09CA22 66C0605B F2C16423 A9459661 26C4F2E3 37FC3873 9E02C097 1E52CCCD
+  1F32800F E10B4819 ABF68121 28ECD456 00B815BE 9169CF48 2B9AC040 1FB26F2E
+  D8EF0F26 59DB4782 EAA0DB00 686BC275 F6086C83 0E6D058E 484D710E 522BA4C7
+  37DF0203 010001A3 67306530 0F060355 1D130101 FF040530 030101FF 30120603
+  551D1104 0B300982 07537769 7463682E 301F0603 551D2304 18301680 140F1B6A
+  CAB209C8 200ECF86 345A8D38 6D704CE7 2D301D06 03551D0E 04160414 0F1B6ACA
+  B209C820 0ECF8634 5A8D386D 704CE72D 300D0609 2A864886 F70D0101 04050003
+  818100C7 13D60EAD 9BA43789 7CAF103D 0D2ED252 642994AC D35D17D3 046D4283
+  5FD5941D 4A13115F C99289C3 CB953F40 DF2E373A 32947037 7E5E3CDF E2ACBE2F
+  65958D93 6439FCE6 76170BF0 C887B066 72567231 D8639688 F0E28856 0E2FDEFC
+  5C348FE2 84FB1ACF B3EAC117 32F9A9E2 88474650 D8E3C6BB 3F231A23 43F72EE6 C74199
+        quit
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+!
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface FastEthernet0
+ no ip address
+!
+interface GigabitEthernet1/0/1
+ description "UPS"
+ switchport mode access
+!
+interface GigabitEthernet1/0/2
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/3
+ description "AP-2"
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/4
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/5
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/6
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/7
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/8
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/9
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/10
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/11
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/12
+ switchport access vlan 2
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/13
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/14
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/15
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/16
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/17
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/18
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/19
+ description "ENLACE_SWITCH_BACKUP"
+ switchport access vlan 3
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/20
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/21
+ description "AP-3"
+ switchport mode access
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/22
+ description "PUERTO_TRONCAL_SW2-SUB_hacia 172.20.18.2"
+ switchport access vlan 3
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/23
+ description "Enlace Pesos Temporal"
+ switchport access vlan 3
+ switchport mode access
+ switchport voice vlan 2
+ spanning-tree portfast
+!
+interface GigabitEthernet1/0/24
+ description "PUERTO_TRONCAL_SW1-SW2"
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/25
+!
+interface GigabitEthernet1/0/26
+!
+interface GigabitEthernet1/0/27
+!
+interface GigabitEthernet1/0/28
+!
+interface Vlan1
+ ip address 172.20.19.5 255.255.255.192
+!
+ip http server
+ip http secure-server
+!
+!
+tacacs-server host 172.21.2.5
+tacacs-server directed-request
+tacacs-server key 7 1234313822342D250B1476786264
+!
+!
+!
+!
+line con 0
+ password 7 106F0D1454193F1F5C14
+line vty 0 4
+ password 7 072E25411F0734114702
+ transport input ssh
+line vty 5 15
+ privilege level 15
+ transport input ssh
+!
+ntp master 1
+ntp server 172.20.19.1
+ntp server 172.20.21.1
+end
+
